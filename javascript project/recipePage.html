@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Tomato Pasta Recipe</title>
+  <style>
+    .w-100 {
+      width: 100%;
+      max-width: 500px;
+    }
+    .ingredient {
+      font-size: 18px;
+      margin: 5px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <h1 id="recipeTitle"></h1>
+
+  <div id="imgContainer">
+    <img id="img" alt="Recipe Image" />
+  </div>
+
+  <ul id="ingredientListContainer"></ul>
+
+  <script>
+    let recipeObj = {
+      title: "Tomato Pasta",
+      imgSrc: "https://www.freepik.com/free-photo/penne-pasta-tomato-sauce-with-chicken-tomatoes-wooden-table_7677638.htm#fromView=keyword&page=1&position=2&uuid=20e64ad7-aa4b-4e86-80b3-48fa585b807c&query=Pasta+Png",
+      ingredients: ["Pasta", "Oil", "Onions", "Salt", "Tomato Pasta Sauce", "Cheese"]
+    };
+
+    let ingredientList = recipeObj.ingredients;
+    let recipeTitleE1 = document.getElementById("recipeTitle");
+    let imgE1 = document.getElementById("img");
+    let ingredientListContainerE1 = document.getElementById("ingredientListContainer");
+
+    // Set recipe title
+    recipeTitleE1.textContent = recipeObj.title;
+
+    // Set image
+    imgE1.setAttribute("src", recipeObj.imgSrc);
+    imgE1.classList.add("w-100");
+
+    // Add ingredients
+    for (let ingredient of ingredientList) {
+      let ingredientE1 = document.createElement("li");
+      ingredientE1.textContent = ingredient;
+      ingredientE1.classList.add("ingredient");
+      ingredientListContainerE1.appendChild(ingredientE1);
+    }
+  </script>
+
+</body>
+</html>
